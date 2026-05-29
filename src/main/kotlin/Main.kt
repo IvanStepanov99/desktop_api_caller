@@ -49,6 +49,14 @@ fun App() {
             ) {
                 Text("Submit")
             }
+            Button(
+                onClick = {
+                  inputText = ""
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Clear")
+            }
             Spacer(modifier = Modifier.height(20.dp))
 
             Surface(
