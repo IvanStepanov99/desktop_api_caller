@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
+import kotlinx.coroutines.launch
 
 
 
@@ -19,8 +20,10 @@ fun App() {
     var inputText by remember { mutableStateOf("") }
     var outputText by remember { mutableStateOf("Output") }
     var statusText by remember { mutableStateOf("Status: Ready") }
+    val apiClient = ApiClient()
 
     val outputScrollState = rememberScrollState()
+    val scope = rememberCoroutineScope()
 
 
     MaterialTheme {
@@ -44,16 +47,46 @@ fun App() {
                     if (inputText.isBlank()) {
                         outputText = "Enter an address"
                     } else {
-                        outputText = inputText
+                        scope.launch {
+                            statusText = "Status: Loading"
+                            outputText = "Sending request"
+
+                            outputText = apiClient.get(inputText)
+
+                            statusText = "Status: Submitted"
+                        }
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Submit")
             }
+
             Button(
                 onClick = {
-                  inputText = ""
+                    if (inputText.isBlank()) {
+                        outputText = "Enter an address"
+                    } else {
+                        scope.launch {
+                            statusText = "Status: Loading"
+                            outputText = "Sending request"
+
+                            outputText = apiClient.get(inputText)
+
+                            statusText = "Status: Submitted"
+                        }
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Download")
+            }
+
+            Button(
+                onClick = {
+                    inputText = ""
+                    outputText = ""
+
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
