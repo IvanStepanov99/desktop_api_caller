@@ -32,7 +32,11 @@ fun App() {
 
             Button(
                 onClick = {
-                    outputText = inputText
+                    if (inputText.isBlank()) {
+                        outputText = "Enter an address"
+                    } else {
+                        outputText = inputText
+                    }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
