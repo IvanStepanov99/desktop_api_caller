@@ -1,12 +1,16 @@
 import androidx.compose.desktop.ui.tooling.preview.Preview
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import java.awt.Button
+
+
 
 @Composable
 @Preview
@@ -14,6 +18,8 @@ import java.awt.Button
 fun App() {
     var inputText by remember { mutableStateOf("") }
     var outputText by remember { mutableStateOf("Output") }
+
+    val outputScrollState = rememberScrollState()
 
     MaterialTheme {
         Column(
@@ -26,7 +32,8 @@ fun App() {
                 value = inputText,
                 onValueChange = { inputText = it },
                 label = { Text("") },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                singleLine = true
             )
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -44,9 +51,26 @@ fun App() {
             }
             Spacer(modifier = Modifier.height(20.dp))
 
-            Text(
-                text = outputText
-            )
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                elevation = 4.dp,
+                color = Color.Black
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(12.dp)
+                        .verticalScroll(outputScrollState)
+                ) {
+                    Text(
+                        text = outputText,
+                        color = Color(0xFFE0E0E0),
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                    )
+                }
+            }
         }
     }
 }
