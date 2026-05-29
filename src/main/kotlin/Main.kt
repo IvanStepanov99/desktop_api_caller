@@ -18,8 +18,10 @@ import androidx.compose.ui.window.application
 fun App() {
     var inputText by remember { mutableStateOf("") }
     var outputText by remember { mutableStateOf("Output") }
+    var statusText by remember { mutableStateOf("Status: Ready") }
 
     val outputScrollState = rememberScrollState()
+
 
     MaterialTheme {
         Column(
