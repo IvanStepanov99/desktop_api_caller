@@ -20,10 +20,11 @@ fun App() {
     var inputText by remember { mutableStateOf("") }
     var outputText by remember { mutableStateOf("Output") }
     var statusText by remember { mutableStateOf("Status: Ready") }
-    val apiClient = ApiClient()
 
+    val apiClient = ApiClient()
     val outputScrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
+    val fileDownloader = FileDownloader()
 
 
     MaterialTheme {
@@ -64,18 +65,7 @@ fun App() {
 
             Button(
                 onClick = {
-                    if (inputText.isBlank()) {
-                        outputText = "Enter an address"
-                    } else {
-                        scope.launch {
-                            statusText = "Status: Loading"
-                            outputText = "Sending request"
-
-                            outputText = apiClient.get(inputText)
-
-                            statusText = "Status: Submitted"
-                        }
-                    }
+                    statusText = fileDownloader.downloadOutputToFile(outputText)
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
