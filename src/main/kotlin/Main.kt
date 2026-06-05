@@ -24,7 +24,7 @@ fun App() {
     val apiClient = ApiClient()
     val outputScrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
-    val fileDownloader = FileDownloader()
+    val saveResponse = SaveResponse()
 
 
     MaterialTheme {
@@ -65,11 +65,11 @@ fun App() {
 
             Button(
                 onClick = {
-                    statusText = fileDownloader.downloadOutputToFile(outputText)
+                    statusText = saveResponse.saveResponseOutputToFile(outputText)
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Download")
+                Text("Save Response")
             }
 
             Button(
