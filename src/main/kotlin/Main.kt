@@ -20,11 +20,13 @@ fun App() {
     var inputText by remember { mutableStateOf("") }
     var outputText by remember { mutableStateOf("Output") }
     var statusText by remember { mutableStateOf("Status: Ready") }
+    var isLoading by remember { mutableStateOf(false) }
 
     val apiClient = ApiClient()
     val outputScrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
     val saveResponse = SaveResponse()
+    val fileDownloader = FileDownloader()
 
 
     MaterialTheme {
@@ -65,7 +67,37 @@ fun App() {
 
             Button(
                 onClick = {
-                    statusText = saveResponse.saveResponseOutputToFile(outputText)
+                    if (inputText.isBlank()) {
+                        outputText = "Enter an address"
+                        statusText = "Status: Empty input"
+                    } else {
+                        scope.launch {
+                            isLoading = true
+                            statusText = "Status: Downloading file..."
+
+                            try {
+                                outputText = fileDownloader.downloadFile(inputText)
+                                statusText = "Status: File downloaded"
+                            } finally {
+                                isLoading = false
+                            }
+                        }
+                    }
+                },
+                enabled = !isLoading,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("Download")
+            }
+
+
+            Button(
+                onClick = {
+                    if (outputText.equals("Enter an address")) {
+                        outputText = "Enter an address"
+                    } else {
+                        statusText = saveResponse.saveResponseOutputToFile(outputText)
+                    }
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
